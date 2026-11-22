@@ -213,6 +213,9 @@
   ]
 ]
 #let render-custom(c) = [
+  // A little extra air before a Hobbies section so it doesn't crowd the
+  // section above it.
+  #if lower(c.at("title", default: "")).contains("hobbies") [#v(4pt)]
   = #c.at("title", default: "")
   #let entries = c.at("entries", default: ())
   #if entries.len() > 0 [
